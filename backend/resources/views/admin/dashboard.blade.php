@@ -4,28 +4,63 @@
 @section('header-title', 'Dashboard Utama Administrator')
 
 @section('content')
-    <!-- 1. HEADER RINGKAS -->
-    <div class="mb-6 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold mb-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                <span>Administrator Aktif</span>
+    <!-- 1. HEADER RINGKAS & AKSES CEPAT FITUR -->
+    <div class="mb-6 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold mb-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    <span>Administrator Aktif</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                    Selamat Datang, {{ auth()->user()->name }}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    Pantau statistik operasional peminjaman alat dan log aktivitas sistem secara langsung.
+                </p>
             </div>
-            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-                Selamat Datang, {{ auth()->user()->name }}
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Pantau statistik operasional peminjaman alat dan log aktivitas sistem secara langsung.
-            </p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+
+        <!-- Tombol Akses Cepat Semua Fitur Admin (Selain Profil Saya) -->
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-2">
             <a href="{{ route('admin.alat.index') }}"
-               class="bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-4 py-2 rounded-lg border border-slate-300 transition-colors">
-                Kelola Alat
+               class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-300 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                <span>Kelola Alat</span>
             </a>
+
+            <a href="{{ route('admin.kategori.index') }}"
+               class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-300 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                <span>Kelola Kategori</span>
+            </a>
+
             <a href="{{ route('admin.user.index') }}"
-               class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors">
-                Kelola User
+               class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-300 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+                <span>Kelola Pengguna</span>
+            </a>
+
+            <a href="{{ route('admin.peminjaman.index') }}"
+               class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-300 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+                <span>Kelola Peminjaman</span>
+            </a>
+
+            <a href="{{ route('admin.pengembalian.index') }}"
+               class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Kelola Pengembalian</span>
             </a>
         </div>
     </div>
