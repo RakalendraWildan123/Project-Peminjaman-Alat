@@ -4,71 +4,77 @@
 @section('header-title', 'Laporan Transaksi Pengembalian')
 
 @section('content')
-<div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 mb-6">
-    <form action="{{ route('petugas.laporan.index') }}" method="GET" class="flex flex-wrap items-end gap-4">
+<div class="no-print bg-white rounded-xl border border-slate-200 p-5 mb-6">
+    <form action="{{ route('petugas.laporan.index') }}" method="GET" class="flex flex-wrap items-end gap-3">
         <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Dari Tanggal</label>
-            <input type="date" name="tgl_awal" value="{{ $tglAwal }}" class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Dari Tanggal</label>
+            <input type="date" name="tgl_awal" value="{{ $tglAwal }}" class="px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900">
         </div>
         <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Sampai Tanggal</label>
-            <input type="date" name="tgl_akhir" value="{{ $tglAkhir }}" class="px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Sampai Tanggal</label>
+            <input type="date" name="tgl_akhir" value="{{ $tglAkhir }}" class="px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900">
         </div>
-        <button type="submit" class="bg-slate-800 hover:bg-slate-900 text-white px-5 py-2 text-sm font-semibold rounded-xl transition">Filter</button>
+        <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer">Filter</button>
         @if($tglAwal || $tglAkhir)
-            <a href="{{ route('petugas.laporan.index') }}" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 text-sm font-semibold rounded-xl transition">Reset</a>
+            <a href="{{ route('petugas.laporan.index') }}" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors">Reset</a>
         @endif
-        <button type="button" onclick="window.print()" class="ml-auto bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-5 py-2 text-sm font-semibold rounded-xl shadow-md shadow-emerald-500/20 transition flex items-center gap-1.5">
-            <span>🖨️</span>
+        <button type="button" onclick="window.print()" class="ml-auto bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
             <span>Cetak Laporan</span>
         </button>
     </form>
 </div>
 
-<div id="area-cetak" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6">
-    <div class="text-center mb-6 print-header hidden print:block">
-        <h2 class="text-lg font-bold">Laporan Transaksi Pengembalian Alat</h2>
-        <p class="text-sm text-gray-600">
+<div id="area-cetak" class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+    <div class="text-center p-6 border-b border-slate-200 print-header hidden print:block">
+        <h2 class="text-lg font-bold text-slate-900">Laporan Transaksi Pengembalian Alat</h2>
+        <p class="text-sm text-slate-600 mt-1">
             Periode: {{ $tglAwal ? \Carbon\Carbon::parse($tglAwal)->format('d M Y') : 'Semua' }}
             s/d {{ $tglAkhir ? \Carbon\Carbon::parse($tglAkhir)->format('d M Y') : 'Sekarang' }}
         </p>
     </div>
 
-    <table class="w-full text-left border-collapse">
-        <thead>
-            <tr class="bg-gray-100 text-gray-600 text-sm uppercase tracking-wider">
-                <th class="py-3 px-4 border-b">Peminjam</th>
-                <th class="py-3 px-4 border-b">Alat</th>
-                <th class="py-3 px-4 border-b">Tgl Kembali</th>
-                <th class="py-3 px-4 border-b">Kondisi</th>
-                <th class="py-3 px-4 border-b">Denda</th>
-                <th class="py-3 px-4 border-b">Diproses Oleh</th>
-            </tr>
-        </thead>
-        <tbody class="text-gray-700 text-sm">
-            @forelse($laporan as $p)
-            <tr class="hover:bg-gray-50 transition">
-                <td class="py-3 px-4 border-b font-medium">{{ $p->peminjaman->user->name ?? '-' }}</td>
-                <td class="py-3 px-4 border-b">
-                    @foreach($p->peminjaman->detailPinjam as $d)
-                        <span class="text-xs bg-gray-200 px-1.5 py-0.5 rounded">{{ $d->alat->nama_alat ?? '-' }}</span>
-                    @endforeach
-                </td>
-                <td class="py-3 px-4 border-b">{{ $p->tgl_kembali }}</td>
-                <td class="py-3 px-4 border-b">{{ $p->kondisi_kembali }}</td>
-                <td class="py-3 px-4 border-b">{{ $p->denda > 0 ? 'Rp ' . number_format($p->denda) : '-' }}</td>
-                <td class="py-3 px-4 border-b">{{ $p->petugas->name ?? '-' }}</td>
-            </tr>
-            @empty
-            <tr><td colspan="6" class="py-4 text-center text-gray-500">Tidak ada data pada periode ini.</td></tr>
-            @endforelse
-        </tbody>
-        <tfoot>
-            <tr class="font-bold text-gray-800">
-                <td colspan="4" class="py-3 px-4 border-t text-right">Total Denda:</td>
-                <td colspan="2" class="py-3 px-4 border-t">Rp {{ number_format($totalDenda) }}</td>
-            </tr>
-        </tfoot>
-    </table>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 text-slate-500 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-3 px-4">Peminjam</th>
+                    <th class="py-3 px-4">Alat</th>
+                    <th class="py-3 px-4">Tgl Kembali</th>
+                    <th class="py-3 px-4">Kondisi</th>
+                    <th class="py-3 px-4">Denda</th>
+                    <th class="py-3 px-4">Diproses Oleh</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700 text-sm">
+                @forelse($laporan as $p)
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="py-3.5 px-4 font-semibold text-slate-900">{{ $p->peminjaman->user->name ?? '-' }}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="flex flex-wrap gap-1">
+                            @foreach($p->peminjaman->detailPinjam as $d)
+                                <span class="text-xs bg-slate-100 border border-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">{{ $d->alat->nama_alat ?? '-' }}</span>
+                            @endforeach
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-slate-700 tabular-nums">{{ $p->tgl_kembali }}</td>
+                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-800">{{ $p->kondisi_kembali }}</td>
+                    <td class="py-3.5 px-4 font-medium tabular-nums">{{ $p->denda > 0 ? 'Rp ' . number_format($p->denda) : '-' }}</td>
+                    <td class="py-3.5 px-4 text-slate-600">{{ $p->petugas->name ?? '-' }}</td>
+                </tr>
+                @empty
+                <tr><td colspan="6" class="py-8 text-center text-slate-500">Tidak ada data pada periode ini.</td></tr>
+                @endforelse
+            </tbody>
+            <tfoot>
+                <tr class="bg-slate-50 font-bold text-slate-900 border-t border-slate-200">
+                    <td colspan="4" class="py-3.5 px-4 text-right text-xs uppercase tracking-wider text-slate-600">Total Denda:</td>
+                    <td colspan="2" class="py-3.5 px-4 tabular-nums">Rp {{ number_format($totalDenda) }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
 </div>
 @endsection

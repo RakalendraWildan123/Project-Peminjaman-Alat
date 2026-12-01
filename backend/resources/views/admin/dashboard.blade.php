@@ -4,202 +4,202 @@
 @section('header-title', 'Dashboard Utama Administrator')
 
 @section('content')
-    <!-- 1. ALERT BANNER SELAMAT DATANG -->
-    <div class="mb-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 rounded-2xl shadow-md border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <!-- 1. HEADER RINGKAS -->
+    <div class="mb-6 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                 <span>Administrator Aktif</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Selamat Datang, {{ auth()->user()->name }}! 👋
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                Selamat Datang, {{ auth()->user()->name }}
             </h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                Pantau statistik operasional peminjaman alat dan rekam jejak log aktivitas sistem secara langsung.
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Pantau statistik operasional peminjaman alat dan log aktivitas sistem secara langsung.
             </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
             <a href="{{ route('admin.alat.index') }}"
-               class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-xl border border-white/10 transition">
+               class="bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-4 py-2 rounded-lg border border-slate-300 transition-colors">
                 Kelola Alat
             </a>
             <a href="{{ route('admin.user.index') }}"
-               class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+               class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors">
                 Kelola User
             </a>
         </div>
     </div>
 
-    <!-- 2. KARTU STATISTIK UTAMA (METRICS) -->
+    <!-- 2. KARTU STATISTIK UTAMA -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <!-- Card 1: Total Alat -->
-        <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+        <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-center justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Total Data Alat</p>
-                <p class="text-2xl font-black text-gray-900 mt-1">{{ $totalAlat }}</p>
-                <p class="text-[11px] text-gray-500 mt-0.5">Item alat terdaftar</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Data Alat</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">{{ $totalAlat }}</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Item alat terdaftar</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shadow-inner">
-                🛠️
+            <div class="w-11 h-11 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
             </div>
         </div>
 
-        <!-- Card 2: Total Pengguna -->
-        <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+        <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-center justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Total Pengguna</p>
-                <p class="text-2xl font-black text-blue-600 mt-1">{{ $totalUser }}</p>
-                <p class="text-[11px] text-gray-500 mt-0.5">Akun di sistem</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Pengguna</p>
+                <p class="text-2xl font-extrabold text-blue-700 mt-1 tabular-nums">{{ $totalUser }}</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Akun di sistem</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shadow-inner">
-                👥
+            <div class="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
             </div>
         </div>
 
-        <!-- Card 3: Peminjaman Aktif -->
-        <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+        <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-center justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Peminjaman Aktif</p>
-                <p class="text-2xl font-black text-amber-500 mt-1">{{ $totalDipinjam }}</p>
-                <p class="text-[11px] text-gray-500 mt-0.5">Sedang dipinjam saat ini</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Peminjaman Aktif</p>
+                <p class="text-2xl font-extrabold text-amber-600 mt-1 tabular-nums">{{ $totalDipinjam }}</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Sedang dipinjam saat ini</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-xl shadow-inner">
-                📦
+            <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                </svg>
             </div>
         </div>
 
-        <!-- Card 4: Total Log Aktivitas -->
-        <div class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+        <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-center justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Log Aktivitas</p>
-                <p class="text-2xl font-black text-emerald-600 mt-1">{{ $totalLogs }}</p>
-                <p class="text-[11px] text-gray-500 mt-0.5">Total rekam aksi</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Log Aktivitas</p>
+                <p class="text-2xl font-extrabold text-emerald-700 mt-1 tabular-nums">{{ $totalLogs }}</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Total rekam aksi</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shadow-inner">
-                📋
+            <div class="w-11 h-11 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
             </div>
         </div>
     </div>
 
-    <!-- 3. DIAGRAM LINGKARAN (PIE / DOUGHNUT CHARTS) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <!-- 3. DIAGRAM STATISTIK -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <!-- Diagram 1: Status Peminjaman -->
-        <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-6 flex flex-col justify-between">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
-                <div>
-                    <h3 class="font-bold text-gray-800 text-base">Diagram Status Peminjaman</h3>
-                    <p class="text-xs text-gray-400">Persentase status permohonan & transaksi peminjaman</p>
-                </div>
-                <span class="text-xl">📊</span>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+            <div class="pb-3 mb-4 border-b border-slate-200">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Diagram Status Peminjaman</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Persentase status permohonan & transaksi peminjaman</p>
             </div>
 
-            <div class="relative flex items-center justify-center" style="min-height: 260px;">
+            <div class="relative flex items-center justify-center" style="min-height: 250px;">
                 <canvas id="chartStatusPeminjaman"></canvas>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-4 mt-2 border-t border-gray-100 text-center">
-                <div class="p-2 rounded-xl bg-amber-50">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-4 mt-3 border-t border-slate-200 text-center">
+                <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200">
                     <span class="text-[10px] font-bold text-amber-800 uppercase block">Diajukan</span>
-                    <span class="text-sm font-black text-amber-600">{{ $statusPeminjamanCounts['Diajukan'] }}</span>
+                    <span class="text-sm font-extrabold text-amber-700 tabular-nums">{{ $statusPeminjamanCounts['Diajukan'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-blue-50">
+                <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200">
                     <span class="text-[10px] font-bold text-blue-800 uppercase block">Dipinjam</span>
-                    <span class="text-sm font-black text-blue-600">{{ $statusPeminjamanCounts['Dipinjam'] }}</span>
+                    <span class="text-sm font-extrabold text-blue-700 tabular-nums">{{ $statusPeminjamanCounts['Dipinjam'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-emerald-50">
+                <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
                     <span class="text-[10px] font-bold text-emerald-800 uppercase block">Selesai</span>
-                    <span class="text-sm font-black text-emerald-600">{{ $statusPeminjamanCounts['Selesai'] }}</span>
+                    <span class="text-sm font-extrabold text-emerald-700 tabular-nums">{{ $statusPeminjamanCounts['Selesai'] }}</span>
                 </div>
-                <div class="p-2 rounded-xl bg-red-50">
+                <div class="p-2.5 rounded-lg bg-red-50 border border-red-200">
                     <span class="text-[10px] font-bold text-red-800 uppercase block">Ditolak</span>
-                    <span class="text-sm font-black text-red-600">{{ $statusPeminjamanCounts['Ditolak'] }}</span>
+                    <span class="text-sm font-extrabold text-red-700 tabular-nums">{{ $statusPeminjamanCounts['Ditolak'] }}</span>
                 </div>
             </div>
         </div>
 
-        <!-- Diagram 2: Seberapa Banyak Orang Melakukan Peminjaman (Diagram Batang) -->
-        <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-6 flex flex-col justify-between">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
+        <!-- Diagram 2: Frekuensi Peminjaman per Pengguna -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
                 <div>
-                    <h3 class="font-bold text-gray-800 text-base">Frekuensi Peminjaman per Pengguna</h3>
-                    <p class="text-xs text-gray-400">Seberapa banyak orang / peminjam melakukan peminjaman alat</p>
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Frekuensi Peminjaman per Pengguna</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Jumlah transaksi peminjaman per pengguna</p>
                 </div>
-                <span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full border border-indigo-100">
-                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-                    {{ $totalOrangMeminjam }} Orang Pernah Meminjam
+                <span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-md border border-indigo-200 tabular-nums">
+                    {{ $totalOrangMeminjam }} Orang Meminjam
                 </span>
             </div>
 
-            <div class="relative flex items-center justify-center w-full" style="min-height: 260px;">
+            <div class="relative flex items-center justify-center w-full" style="min-height: 250px;">
                 <canvas id="chartPeminjam"></canvas>
             </div>
 
-            <div class="pt-4 mt-2 border-t border-gray-100 flex flex-wrap items-center justify-between text-xs text-gray-500 gap-2">
-                <span>Total Peminjam: <strong class="text-gray-800">{{ $totalOrangMeminjam }} Pengguna</strong></span>
-                <span>Peminjam Terbanyak: <strong class="text-indigo-600">{{ $peminjamLabels[0] ?? '-' }} ({{ $peminjamCounts[0] ?? 0 }}x)</strong></span>
+            <div class="pt-4 mt-3 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+                <span>Total Peminjam: <strong class="text-slate-900">{{ $totalOrangMeminjam }} Pengguna</strong></span>
+                <span>Peminjam Terbanyak: <strong class="text-indigo-700">{{ $peminjamLabels[0] ?? '-' }} ({{ $peminjamCounts[0] ?? 0 }}x)</strong></span>
             </div>
         </div>
     </div>
 
     <!-- 4. TABEL LOG AKTIVITAS REAL-TIME -->
-    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200/80">
-        <div class="p-5 border-b border-gray-200 bg-gray-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="bg-white rounded-xl overflow-hidden border border-slate-200">
+        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <h3 class="text-base font-bold text-gray-800">Log Aktivitas Sistem Real-Time</h3>
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <h3 class="text-sm font-bold text-slate-900">Log Aktivitas Sistem</h3>
             </div>
-            <span class="text-xs text-gray-500">
-                Menampilkan {{ $logs->count() }} aktivitas terakhir yang terekam
+            <span class="text-xs text-slate-500">
+                Menampilkan {{ $logs->count() }} aktivitas terakhir
             </span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="bg-gray-100/70 text-gray-600 uppercase tracking-wider font-semibold border-b border-gray-200">
+                    <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200 text-[11px]">
                         <th class="py-3 px-4 w-40">Waktu</th>
-                        <th class="py-3 px-4 w-48">Pengguna</th>
-                        <th class="py-3 px-4">Deskripsi Rekam Aktivitas</th>
+                        <th class="py-3 px-4 w-52">Pengguna</th>
+                        <th class="py-3 px-4">Deskripsi Aktivitas</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100 text-gray-700">
+                <tbody class="divide-y divide-slate-200 text-slate-700">
                     @forelse($logs as $log)
-                        <tr class="hover:bg-gray-50/80 transition">
+                        <tr class="hover:bg-slate-50 transition-colors">
                             <td class="py-3 px-4 whitespace-nowrap">
-                                <div class="font-semibold text-gray-800">
+                                <div class="font-semibold text-slate-900 tabular-nums">
                                     {{ \Carbon\Carbon::parse($log->created_at)->format('d M Y, H:i') }}
                                 </div>
-                                <div class="text-[10px] text-gray-400">
+                                <div class="text-[11px] text-slate-500">
                                     {{ $log->created_at->diffForHumans() }}
                                 </div>
                             </td>
                             <td class="py-3 px-4 whitespace-nowrap">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-7 h-7 rounded-full bg-gray-200 text-gray-700 font-bold flex items-center justify-center text-xs">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-7 h-7 rounded-md bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs shrink-0">
                                         {{ strtoupper(substr($log->user->name ?? 'S', 0, 1)) }}
                                     </div>
                                     <div>
-                                        <div class="font-bold text-gray-900 leading-tight">
+                                        <div class="font-semibold text-slate-900 leading-tight">
                                             {{ $log->user->name ?? 'Sistem' }}
                                         </div>
                                         @if(isset($log->user->role))
-                                            <span class="inline-block mt-0.5 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded
-                                                @if($log->user->role == 'admin') bg-indigo-100 text-indigo-800
-                                                @elseif($log->user->role == 'petugas') bg-emerald-100 text-emerald-800
-                                                @else bg-orange-100 text-orange-800 @endif">
+                                            <span class="inline-block mt-0.5 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded
+                                                @if($log->user->role == 'admin') bg-indigo-50 text-indigo-700 border border-indigo-200
+                                                @elseif($log->user->role == 'petugas') bg-emerald-50 text-emerald-700 border border-emerald-200
+                                                @else bg-orange-50 text-orange-700 border border-orange-200 @endif">
                                                 {{ $log->user->role }}
                                             </span>
                                         @endif
                                     </div>
                                 </div>
                             </td>
-                            <td class="py-3 px-4 font-medium text-gray-800 leading-relaxed">
+                            <td class="py-3 px-4 font-medium text-slate-800 leading-relaxed">
                                 {{ $log->aktivitas }}
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" class="py-8 text-center text-gray-400">
+                            <td colspan="3" class="py-8 text-center text-slate-500">
                                 Belum ada aktivitas yang tercatat dalam log sistem.
                             </td>
                         </tr>
@@ -209,7 +209,6 @@
         </div>
     </div>
 
-    <!-- PUSTAKA CHART.JS & INISIALISASI DIAGRAM LINGKARAN -->
     <script src="{{ asset('chart.umd.min.js') }}"></script>
     <script>
         if (typeof Chart === 'undefined') {
@@ -218,12 +217,10 @@
     </script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Data untuk Diagram Status Peminjaman
             const statusLabels = @json(array_keys($statusPeminjamanCounts));
             const statusData = @json(array_values($statusPeminjamanCounts));
             const totalStatus = statusData.reduce((a, b) => a + b, 0);
 
-            // Inisialisasi Chart 1: Status Peminjaman (Doughnut)
             const ctxStatus = document.getElementById('chartStatusPeminjaman').getContext('2d');
             new Chart(ctxStatus, {
                 type: 'doughnut',
@@ -231,15 +228,10 @@
                     labels: statusLabels,
                     datasets: [{
                         data: totalStatus === 0 ? [1, 0, 0, 0] : statusData,
-                        backgroundColor: [
-                            '#f59e0b', // Diajukan (Amber)
-                            '#3b82f6', // Dipinjam (Blue)
-                            '#10b981', // Selesai (Emerald)
-                            '#ef4444'  // Ditolak (Red)
-                        ],
+                        backgroundColor: ['#f59e0b', '#3b82f6', '#10b981', '#ef4444'],
                         borderWidth: 2,
                         borderColor: '#ffffff',
-                        hoverOffset: 6
+                        hoverOffset: 4
                     }]
                 },
                 options: {
@@ -252,7 +244,7 @@
                                 boxWidth: 12,
                                 padding: 15,
                                 font: { size: 11, weight: '600', family: 'inherit' },
-                                color: '#4b5563'
+                                color: '#475569'
                             }
                         },
                         tooltip: {
@@ -266,15 +258,13 @@
                             }
                         }
                     },
-                    cutout: '62%'
+                    cutout: '64%'
                 }
             });
 
-            // Data untuk Diagram Batang: Frekuensi Peminjaman per Pengguna
             const peminjamLabels = @json($peminjamLabels);
             const peminjamData = @json($peminjamCounts);
 
-            // Inisialisasi Chart 2: Peminjam (Diagram Batang / Bar Chart)
             const ctxPeminjam = document.getElementById('chartPeminjam').getContext('2d');
             new Chart(ctxPeminjam, {
                 type: 'bar',
@@ -283,38 +273,16 @@
                     datasets: [{
                         label: 'Frekuensi Peminjaman',
                         data: peminjamData.length === 0 ? [0] : peminjamData,
-                        backgroundColor: [
-                            'rgba(99, 102, 241, 0.85)', // Indigo
-                            'rgba(59, 130, 246, 0.85)', // Blue
-                            'rgba(16, 185, 129, 0.85)', // Emerald
-                            'rgba(245, 158, 11, 0.85)', // Amber
-                            'rgba(236, 72, 153, 0.85)', // Pink
-                            'rgba(14, 165, 233, 0.85)', // Sky
-                            'rgba(168, 85, 247, 0.85)', // Purple
-                            'rgba(20, 184, 166, 0.85)'  // Teal
-                        ],
-                        borderColor: [
-                            '#6366f1',
-                            '#3b82f6',
-                            '#10b981',
-                            '#f59e0b',
-                            '#ec4899',
-                            '#0ea5e9',
-                            '#a855f7',
-                            '#14b8a6'
-                        ],
-                        borderWidth: 1.5,
-                        borderRadius: 8,
-                        maxBarThickness: 42
+                        backgroundColor: '#4f46e5',
+                        borderRadius: 6,
+                        maxBarThickness: 38
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: {
-                            display: false
-                        },
+                        legend: { display: false },
                         tooltip: {
                             callbacks: {
                                 label: function (context) {
@@ -332,9 +300,7 @@
                                 color: '#64748b',
                                 font: { size: 11, family: 'inherit' }
                             },
-                            grid: {
-                                color: '#f1f5f9'
-                            },
+                            grid: { color: '#f1f5f9' },
                             title: {
                                 display: true,
                                 text: 'Jumlah Transaksi',
@@ -343,9 +309,7 @@
                             }
                         },
                         x: {
-                            grid: {
-                                display: false
-                            },
+                            grid: { display: false },
                             ticks: {
                                 color: '#334155',
                                 font: { size: 11, weight: '600', family: 'inherit' }

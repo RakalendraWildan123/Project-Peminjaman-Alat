@@ -7,34 +7,32 @@
 </script>
 
 <style>
-    /* Styling modern untuk SweetAlert2 */
+    /* Styling bersih & tegas untuk SweetAlert2 */
     .swal2-container {
-        backdrop-filter: blur(5px) !important;
-        -webkit-backdrop-filter: blur(5px) !important;
-        background-color: rgba(15, 23, 42, 0.45) !important;
+        background-color: rgba(15, 23, 42, 0.5) !important;
         z-index: 99999 !important;
     }
     .swal2-popup {
-        border-radius: 1.25rem !important; /* rounded-2xl */
-        padding: 1.75rem 1.5rem !important;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+        border-radius: 0.75rem !important;
+        padding: 1.5rem !important;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15) !important;
         font-family: inherit !important;
-        border: 1px solid #f1f5f9 !important;
+        border: 1px solid #e2e8f0 !important;
     }
     .swal2-title {
-        font-size: 1.25rem !important;
+        font-size: 1.125rem !important;
         font-weight: 700 !important;
-        color: #1e293b !important;
-        margin-bottom: 0.5rem !important;
+        color: #0f172a !important;
+        margin-bottom: 0.375rem !important;
     }
     .swal2-html-container {
-        font-size: 0.9rem !important;
+        font-size: 0.875rem !important;
         color: #475569 !important;
         line-height: 1.55 !important;
-        margin: 0.5rem 0 1.25rem 0 !important;
+        margin: 0.375rem 0 1.25rem 0 !important;
     }
     .swal2-actions {
-        gap: 0.625rem !important;
+        gap: 0.5rem !important;
         margin-top: 1rem !important;
         width: 100% !important;
         display: flex !important;
@@ -46,9 +44,9 @@
     .swal-btn-confirm {
         font-size: 0.875rem !important;
         font-weight: 600 !important;
-        padding: 0.625rem 1.25rem !important;
-        border-radius: 0.625rem !important;
-        transition: all 0.2s ease !important;
+        padding: 0.55rem 1.15rem !important;
+        border-radius: 0.5rem !important;
+        transition: background-color 0.15s ease !important;
         cursor: pointer !important;
         display: inline-flex !important;
         align-items: center !important;
@@ -57,16 +55,16 @@
     .swal-btn-cancel {
         font-size: 0.875rem !important;
         font-weight: 600 !important;
-        padding: 0.625rem 1.25rem !important;
-        border-radius: 0.625rem !important;
-        background-color: #f1f5f9 !important;
-        color: #475569 !important;
-        border: 1px solid #e2e8f0 !important;
-        transition: all 0.2s ease !important;
+        padding: 0.55rem 1.15rem !important;
+        border-radius: 0.5rem !important;
+        background-color: #ffffff !important;
+        color: #334155 !important;
+        border: 1px solid #cbd5e1 !important;
+        transition: background-color 0.15s ease !important;
         cursor: pointer !important;
     }
     .swal-btn-cancel:hover {
-        background-color: #e2e8f0 !important;
+        background-color: #f1f5f9 !important;
         color: #0f172a !important;
     }
 </style>

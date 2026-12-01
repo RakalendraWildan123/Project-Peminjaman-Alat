@@ -4,28 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun - AlatKu</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden selection:bg-orange-500 selection:text-white py-8">
-
-    <!-- Ambient Glow Background Effects -->
-    <div class="fixed top-1/4 right-1/3 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="fixed bottom-1/4 left-1/3 w-80 h-80 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex items-center justify-center p-4 sm:p-6 py-8">
 
     <!-- Card Container -->
-    <div class="w-full max-w-lg bg-white text-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 z-10 border border-slate-100">
-        
+    <div class="w-full max-w-lg bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
+
         <!-- Header Logo -->
         <div class="text-center mb-6">
-            <!-- Icon Foto Profil Default (Belum Ada Profil) -->
-            <div class="w-14 h-14 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center text-slate-400 mx-auto mb-3 shadow-inner overflow-hidden">
-                <svg class="w-9 h-9 translate-y-1 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
-                    <path fill-rule="evenodd" d="M12 2a5 5 0 100 10 5 5 0 000-10zM4 20a8 8 0 0116 0H4z" clip-rule="evenodd" />
+            <div class="w-12 h-12 rounded-lg bg-slate-900 flex items-center justify-center text-white mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
                 </svg>
             </div>
             <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Daftar Akun Baru</h1>
@@ -34,18 +28,18 @@
 
         <!-- Flash Error Alert -->
         @if(session('error'))
-            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-xl text-xs flex items-center gap-2">
+            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-900 rounded-lg text-xs flex items-center gap-2">
                 <span class="text-red-600 font-bold">✕</span>
                 <span>{{ session('error') }}</span>
             </div>
         @endif
 
         @if($errors->any())
-            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-xl text-xs">
+            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-900 rounded-lg text-xs">
                 <ul class="space-y-1">
                     @foreach($errors->all() as $error)
                         <li class="flex items-center gap-1.5">
-                            <span class="text-red-500">•</span>
+                            <span class="text-red-600">•</span>
                             <span>{{ $error }}</span>
                         </li>
                     @endforeach
@@ -57,10 +51,9 @@
         <form action="{{ route('register') }}" method="POST" class="space-y-4">
             @csrf
 
-            <!-- Input Nama Lengkap -->
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
-                    Nama Lengkap <span class="text-red-500">*</span>
+                    Nama Lengkap <span class="text-red-600">*</span>
                 </label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -70,15 +63,14 @@
                     </div>
                     <input type="text" name="name" value="{{ old('name') }}" required autofocus
                            placeholder="Nama lengkap Anda"
-                           class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition">
+                           class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Input Email -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
-                        Email <span class="text-red-500">*</span>
+                        Email <span class="text-red-600">*</span>
                     </label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -88,14 +80,13 @@
                         </div>
                         <input type="email" name="email" value="{{ old('email') }}" required
                                placeholder="nama@email.com"
-                               class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition">
+                               class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
                     </div>
                 </div>
 
-                <!-- Input Password -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
-                        Password <span class="text-red-500">*</span>
+                        Password <span class="text-red-600">*</span>
                     </label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -105,9 +96,8 @@
                         </div>
                         <input type="password" name="password" id="register-password" required
                                placeholder="Min. 6 karakter"
-                               class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition">
-                        
-                        <!-- Toggle Password -->
+                               class="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
+
                         <button type="button" onclick="toggleRegisterPassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
                             <svg id="register-eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -118,7 +108,6 @@
                 </div>
             </div>
 
-            <!-- Input No. HP -->
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
                     Nomor WhatsApp / HP
@@ -131,24 +120,22 @@
                     </div>
                     <input type="text" name="no_hp" value="{{ old('no_hp') }}"
                            placeholder="Contoh: 081234567890"
-                           class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition">
+                           class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
                 </div>
             </div>
 
-            <!-- Input Alamat -->
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
                     Alamat
                 </label>
                 <textarea name="alamat" rows="2"
                           placeholder="Alamat domisili atau instansi..."
-                          class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition">{{ old('alamat') }}</textarea>
+                          class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">{{ old('alamat') }}</textarea>
             </div>
 
-            <!-- Tombol Submit -->
             <div class="pt-2">
                 <button type="submit"
-                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold py-3 px-4 rounded-xl shadow-md shadow-orange-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer text-xs sm:text-sm">
+                        class="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer text-sm">
                     <span>Daftar Akun</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -158,10 +145,10 @@
         </form>
 
         <!-- Tautan Kembali ke Login -->
-        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+        <div class="mt-6 pt-5 border-t border-slate-200 text-center">
             <p class="text-xs text-slate-500">
                 Sudah punya akun?
-                <a href="{{ route('login') }}" class="font-bold text-orange-600 hover:text-orange-800 transition hover:underline ml-1">
+                <a href="{{ route('login') }}" class="font-semibold text-slate-900 hover:underline ml-1">
                     Login di sini
                 </a>
             </p>
@@ -169,7 +156,6 @@
 
     </div>
 
-    <!-- Script Toggle Password Register -->
     <script>
         function toggleRegisterPassword() {
             const passInput = document.getElementById('register-password');

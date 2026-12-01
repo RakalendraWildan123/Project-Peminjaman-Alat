@@ -4,55 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - AlatKu</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
-
-    <!-- Ambient Glow Background Effects -->
-    <div class="fixed top-1/4 left-1/3 w-80 h-80 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="fixed bottom-1/4 right-1/3 w-80 h-80 bg-violet-600/15 rounded-full blur-3xl pointer-events-none"></div>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex items-center justify-center p-4 sm:p-6">
 
     <!-- Card Container -->
-    <div class="w-full max-w-md bg-white text-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 z-10 border border-slate-100">
-        
+    <div class="w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
+
         <!-- Header Logo -->
         <div class="text-center mb-6">
-            <!-- Icon Foto Profil Default (Belum Ada Profil) -->
-            <div class="w-14 h-14 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center text-slate-400 mx-auto mb-3 shadow-inner overflow-hidden">
-                <svg class="w-9 h-9 translate-y-1 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
-                    <path fill-rule="evenodd" d="M12 2a5 5 0 100 10 5 5 0 000-10zM4 20a8 8 0 0116 0H4z" clip-rule="evenodd" />
+            <div class="w-12 h-12 rounded-lg bg-slate-900 flex items-center justify-center text-white mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
                 </svg>
             </div>
-            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Alat<span class="text-indigo-600">Ku</span></h1>
+            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">AlatKu</h1>
             <p class="text-xs text-slate-500 mt-1">Sistem Informasi Peminjaman Alat</p>
         </div>
 
         <!-- Flash Alert -->
         @if(session('success'))
-            <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs flex items-center gap-2">
+            <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg text-xs flex items-center gap-2">
                 <span class="text-emerald-600 font-bold">✓</span>
                 <span>{{ session('success') }}</span>
             </div>
         @endif
 
         @if(session('error'))
-            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-xl text-xs flex items-center gap-2">
+            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-900 rounded-lg text-xs flex items-center gap-2">
                 <span class="text-red-600 font-bold">✕</span>
                 <span>{{ session('error') }}</span>
             </div>
         @endif
 
         @if($errors->any())
-            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-xl text-xs">
+            <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-900 rounded-lg text-xs">
                 <ul class="space-y-1">
                     @foreach($errors->all() as $error)
                         <li class="flex items-center gap-1.5">
-                            <span class="text-red-500">•</span>
+                            <span class="text-red-600">•</span>
                             <span>{{ $error }}</span>
                         </li>
                     @endforeach
@@ -64,7 +58,6 @@
         <form action="{{ route('login') }}" method="POST" class="space-y-4">
             @csrf
 
-            <!-- Input Email -->
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
                     Email
@@ -77,11 +70,10 @@
                     </div>
                     <input type="email" name="email" value="{{ old('email') }}" required autofocus
                            placeholder="nama@email.com"
-                           class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition">
+                           class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
                 </div>
             </div>
 
-            <!-- Input Password -->
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
                     Password
@@ -94,9 +86,8 @@
                     </div>
                     <input type="password" name="password" id="input-password" required
                            placeholder="••••••••"
-                           class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition">
-                    
-                    <!-- Toggle Visibility -->
+                           class="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
+
                     <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
                         <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -106,10 +97,9 @@
                 </div>
             </div>
 
-            <!-- Tombol Submit -->
             <div class="pt-2">
                 <button type="submit"
-                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold py-3 px-4 rounded-xl shadow-md shadow-indigo-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer text-xs sm:text-sm">
+                        class="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer text-sm">
                     <span>Masuk</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -119,10 +109,10 @@
         </form>
 
         <!-- Tautan Registrasi -->
-        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+        <div class="mt-6 pt-5 border-t border-slate-200 text-center">
             <p class="text-xs text-slate-500">
                 Belum punya akun?
-                <a href="{{ route('register') }}" class="font-bold text-indigo-600 hover:text-indigo-800 transition hover:underline ml-1">
+                <a href="{{ route('register') }}" class="font-semibold text-slate-900 hover:underline ml-1">
                     Daftar di sini
                 </a>
             </p>
@@ -130,7 +120,6 @@
 
     </div>
 
-    <!-- Script Toggle Password -->
     <script>
         function togglePassword() {
             const passInput = document.getElementById('input-password');
