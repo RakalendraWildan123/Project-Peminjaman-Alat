@@ -27,45 +27,45 @@
 @section('header-title', 'Profil Saya')
 
 @section('content')
-<div class="space-y-6 max-w-6xl mx-auto">
+<div class="space-y-4 max-w-6xl mx-auto">
     <!-- Navigasi Balik -->
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between gap-2">
         <a href="{{ $dashboardRoute }}"
-           class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-slate-300">
+           class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors bg-white px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
             </svg>
             <span>Kembali ke Dashboard</span>
         </a>
 
-        <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold {{ $themeBadge }} border">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold {{ $themeBadge }} border">
             {{ $roleLabel }}
         </span>
     </div>
 
-    <!-- Layout 2 Kolom -->
-    <div class="flex flex-col md:flex-row gap-6 items-start w-full">
+    <!-- Layout 2 Kolom (Pada mode setengah layar / < lg, Informasi Akun tampil paling atas tanpa perlu scroll) -->
+    <div class="flex flex-col lg:flex-row gap-5 items-start w-full">
 
-        <!-- KOLOM KIRI: RINGKASAN PROFIL & TOMBOL LOGOUT -->
-        <aside class="w-full md:w-72 lg:w-80 shrink-0 bg-white border border-slate-200 rounded-xl p-6">
+        <!-- KOLOM KIRI (Desktop): RINGKASAN PROFIL & TOMBOL LOGOUT -->
+        <aside class="order-2 lg:order-1 w-full lg:w-72 xl:w-80 shrink-0 bg-white border border-slate-200 rounded-xl p-5">
             <div class="flex flex-col items-center text-center">
                 @if($user->foto)
                     <img id="avatar-preview" src="{{ asset($user->foto) }}" alt="{{ $user->name }}"
-                         class="w-24 h-24 rounded-full object-cover border-2 border-slate-200 mb-4">
+                         class="w-20 h-20 rounded-full object-cover border-2 border-slate-200 mb-3">
                 @else
                     <div id="avatar-preview-fallback"
-                         class="w-24 h-24 rounded-full {{ $themeAvatarBg }} text-white text-2xl font-bold flex items-center justify-center mb-4">
+                         class="w-20 h-20 rounded-full {{ $themeAvatarBg }} text-white text-2xl font-bold flex items-center justify-center mb-3">
                         {{ strtoupper(substr($user->name, 0, 1)) }}
                     </div>
                 @endif
 
-                <h2 class="text-lg font-bold text-slate-900 leading-snug">{{ $user->name }}</h2>
-                <span class="mt-1.5 inline-block px-3 py-0.5 text-xs font-semibold rounded-md {{ $themeBadge }} border">
+                <h2 class="text-base font-bold text-slate-900 leading-snug">{{ $user->name }}</h2>
+                <span class="mt-1 inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md {{ $themeBadge }} border">
                     {{ $roleLabel }}
                 </span>
             </div>
 
-            <div class="mt-6 pt-6 border-t border-slate-200 space-y-4 text-sm w-full">
+            <div class="mt-5 pt-5 border-t border-slate-200 space-y-3 text-xs sm:text-sm w-full">
                 <div>
                     <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Email</span>
                     <span class="font-medium text-slate-800 break-all">{{ $user->email }}</span>
@@ -91,7 +91,7 @@
             </div>
 
             <!-- Tombol Logout -->
-            <div class="mt-6 pt-6 border-t border-slate-200 w-full">
+            <div class="mt-5 pt-5 border-t border-slate-200 w-full">
                 <form action="{{ route('logout') }}" method="POST"
                       data-confirm="Apakah Anda yakin ingin keluar dari sistem inventaris?"
                       data-confirm-title="Keluar dari Akun?"
@@ -100,7 +100,7 @@
                       data-confirm-color="#dc2626">
                     @csrf
                     <button type="submit"
-                            class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 hover:border-red-300 cursor-pointer">
+                            class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 hover:border-red-300 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
                         </svg>
@@ -110,20 +110,20 @@
             </div>
         </aside>
 
-        <!-- KOLOM KANAN: TAMPILAN INFORMASI AKUN (READ-ONLY) + TOMBOL EDIT AKUN -->
-        <div class="w-full flex-1 min-w-0">
-            <section class="w-full bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+        <!-- KOLOM KANAN (Desktop) / ATAS (Setengah Layar): INFORMASI AKUN (READ-ONLY) + TOMBOL EDIT AKUN -->
+        <div class="order-1 lg:order-2 w-full flex-1 min-w-0">
+            <section class="w-full bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between pb-4 border-b border-slate-200 gap-3">
                     <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Informasi Akun</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Rincian data profil dan keamanan akun Anda saat ini.</p>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Informasi Akun</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Rincian data profil dan keamanan akun Anda saat ini.</p>
                     </div>
 
                     <button
                         type="button"
                         id="btn-open-modal"
                         onclick="openEditModal()"
-                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-slate-800 shrink-0 cursor-pointer"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-slate-800 shrink-0 cursor-pointer"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
@@ -132,39 +132,39 @@
                     </button>
                 </div>
 
-                <!-- Daftar Rincian Informasi Akun (Read-Only) -->
-                <div class="mt-4 divide-y divide-slate-200 text-sm">
-                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <!-- Daftar Rincian Informasi Akun (Read-Only, ringkas agar muat tanpa scroll) -->
+                <div class="mt-2 divide-y divide-slate-200 text-xs sm:text-sm">
+                    <div class="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2 items-center">
                         <span class="font-semibold text-slate-500">Nama Lengkap</span>
                         <span class="sm:col-span-2 font-semibold text-slate-900">{{ $user->name }}</span>
                     </div>
 
-                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                    <div class="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2 items-center">
                         <span class="font-semibold text-slate-500">Alamat Email</span>
                         <span class="sm:col-span-2 font-semibold text-slate-900 break-all">{{ $user->email }}</span>
                     </div>
 
-                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                    <div class="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2 items-center">
                         <span class="font-semibold text-slate-500">Nomor WhatsApp / HP</span>
                         <span class="sm:col-span-2 font-semibold text-slate-900">{{ $user->no_hp ?? '-' }}</span>
                     </div>
 
-                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                    <div class="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2 items-center">
                         <span class="font-semibold text-slate-500">Kata Sandi (Password)</span>
                         <div class="sm:col-span-2 flex items-center gap-2 text-slate-700">
-                            <span class="font-mono text-base tracking-widest text-slate-700">••••••••••••</span>
+                            <span class="font-mono text-sm tracking-widest text-slate-700">••••••••••••</span>
                             <span class="text-xs text-slate-400 font-medium">(Tersimpan aman &amp; terenkripsi)</span>
                         </div>
                     </div>
 
-                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                    <div class="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2 items-center">
                         <span class="font-semibold text-slate-500">Foto Profil</span>
-                        <div class="sm:col-span-2 flex items-center gap-3">
+                        <div class="sm:col-span-2 flex items-center gap-2.5">
                             @if($user->foto)
-                                <img src="{{ asset($user->foto) }}" alt="{{ $user->name }}" class="w-11 h-11 rounded-full object-cover border border-slate-200">
+                                <img src="{{ asset($user->foto) }}" alt="{{ $user->name }}" class="w-9 h-9 rounded-full object-cover border border-slate-200">
                                 <span class="text-xs text-slate-500">Foto profil terpasang</span>
                             @else
-                                <div class="w-10 h-10 rounded-full {{ $themeAvatarBg }} text-white text-sm font-bold flex items-center justify-center">
+                                <div class="w-8 h-8 rounded-full {{ $themeAvatarBg }} text-white text-xs font-bold flex items-center justify-center">
                                     {{ strtoupper(substr($user->name, 0, 1)) }}
                                 </div>
                                 <span class="text-xs text-slate-500">Menggunakan inisial nama bawaan</span>
@@ -172,17 +172,17 @@
                         </div>
                     </div>
 
-                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2 items-center">
                         <span class="font-semibold text-slate-500">Hak Akses / Peran</span>
                         <span class="sm:col-span-2 font-semibold text-slate-900">{{ $roleLabel }}</span>
                     </div>
                 </div>
 
-                <div class="mt-4 pt-5 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500">
+                <div class="mt-3 pt-3.5 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500">
                     <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
-                    <span>Klik tombol <strong>Edit Akun</strong> di atas untuk mengubah nama, email, nomor HP, foto profil, atau kata sandi.</span>
+                    <span>Klik tombol <strong>Edit Akun</strong> di atas untuk mengubah data profil atau kata sandi.</span>
                 </div>
             </section>
         </div>
