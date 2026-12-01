@@ -27,7 +27,7 @@
 @section('header-title', 'Profil Saya')
 
 @section('content')
-<div class="space-y-6 max-w-5xl mx-auto">
+<div class="space-y-6 max-w-6xl mx-auto">
     <!-- Navigasi Balik -->
     <div class="flex items-center justify-between">
         <a href="{{ $dashboardRoute }}"
@@ -43,69 +43,55 @@
         </span>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Layout 2 Kolom -->
+    <div class="flex flex-col md:flex-row gap-6 items-start w-full">
 
-        <!-- KOLOM KIRI: RINGKASAN AKUN & TOMBOL LOGOUT -->
-        <div class="lg:col-span-4 space-y-5">
+        <!-- KOLOM KIRI: RINGKASAN PROFIL & TOMBOL LOGOUT -->
+        <aside class="w-full md:w-72 lg:w-80 shrink-0 bg-white border border-slate-200 rounded-xl p-6">
+            <div class="flex flex-col items-center text-center">
+                @if($user->foto)
+                    <img id="avatar-preview" src="{{ asset($user->foto) }}" alt="{{ $user->name }}"
+                         class="w-24 h-24 rounded-full object-cover border-2 border-slate-200 mb-4">
+                @else
+                    <div id="avatar-preview-fallback"
+                         class="w-24 h-24 rounded-full {{ $themeAvatarBg }} text-white text-2xl font-bold flex items-center justify-center mb-4">
+                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                    </div>
+                @endif
 
-            <!-- Card Informasi Pengguna -->
-            <div class="bg-white rounded-xl border border-slate-200 p-6 text-center">
-                <div class="relative inline-block mb-4">
-                    @if($user->foto)
-                        <img id="avatar-preview" src="{{ asset($user->foto) }}" alt="Foto Profil"
-                             class="w-24 h-24 rounded-xl object-cover border border-slate-200 mx-auto">
-                    @else
-                        <div id="avatar-preview-fallback"
-                             class="w-24 h-24 rounded-xl {{ $themeAvatarBg }} text-white text-3xl font-bold flex items-center justify-center mx-auto">
-                            {{ strtoupper(substr($user->name, 0, 1)) }}
-                        </div>
-                    @endif
-                </div>
-
-                <h2 class="text-base font-bold text-slate-900">{{ $user->name }}</h2>
-                <p class="text-xs text-slate-500 mt-0.5 mb-3">{{ $user->email }}</p>
-
-                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold {{ $themeBadge }} border">
+                <h2 class="text-lg font-bold text-slate-900 leading-snug">{{ $user->name }}</h2>
+                <span class="mt-1.5 inline-block px-3 py-0.5 text-xs font-semibold rounded-md {{ $themeBadge }} border">
                     {{ $roleLabel }}
                 </span>
+            </div>
 
-                <div class="mt-6 pt-5 border-t border-slate-200 text-left text-xs space-y-2.5 text-slate-600">
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-500">Nomor HP</span>
-                        <span class="font-semibold text-slate-900">{{ $user->no_hp ?? '-' }}</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-500">Bergabung</span>
-                        <span class="font-semibold text-slate-900">{{ $user->created_at ? $user->created_at->format('d M Y') : '-' }}</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-500">Status Sesi</span>
-                        <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                            Terhubung
-                        </span>
-                    </div>
+            <div class="mt-6 pt-6 border-t border-slate-200 space-y-4 text-sm w-full">
+                <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Email</span>
+                    <span class="font-medium text-slate-800 break-all">{{ $user->email }}</span>
+                </div>
+
+                <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Nomor HP</span>
+                    <span class="font-medium text-slate-800">{{ $user->no_hp ?? '-' }}</span>
+                </div>
+
+                <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Bergabung</span>
+                    <span class="font-medium text-slate-800">{{ $user->created_at ? $user->created_at->format('d M Y') : '-' }}</span>
+                </div>
+
+                <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Status Akun</span>
+                    <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Aktif
+                    </span>
                 </div>
             </div>
 
-            <!-- CARD SESI & TOMBOL LOGOUT -->
-            <div class="bg-white rounded-xl border border-red-200 p-6">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold text-slate-900">Sesi Akun & Logout</h3>
-                        <p class="text-[11px] text-slate-500">Keluar dari akun ini dengan aman</p>
-                    </div>
-                </div>
-
-                <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-                    Keluar dari sistem untuk mengamankan data dan mencegah akses oleh orang lain pada perangkat ini.
-                </p>
-
+            <!-- Tombol Logout -->
+            <div class="mt-6 pt-6 border-t border-slate-200 w-full">
                 <form action="{{ route('logout') }}" method="POST"
                       data-confirm="Apakah Anda yakin ingin keluar dari sistem inventaris?"
                       data-confirm-title="Keluar dari Akun?"
@@ -114,130 +100,245 @@
                       data-confirm-color="#dc2626">
                     @csrf
                     <button type="submit"
-                            class="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer text-xs sm:text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 hover:border-red-300 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
                         </svg>
-                        <span>Keluar dari Akun (Logout)</span>
+                        <span>Logout</span>
                     </button>
                 </form>
             </div>
+        </aside>
 
-        </div>
+        <!-- KOLOM KANAN: TAMPILAN INFORMASI AKUN (READ-ONLY) + TOMBOL EDIT AKUN -->
+        <div class="w-full flex-1 min-w-0">
+            <section class="w-full bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Informasi Akun</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Rincian data profil dan keamanan akun Anda saat ini.</p>
+                    </div>
 
-        <!-- KOLOM KANAN: FORMULIR EDIT PROFIL & KATA SANDI -->
-        <div class="lg:col-span-8">
-            <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
-
-                <div class="border-b border-slate-200 pb-4 mb-6">
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Perbarui Informasi Profil</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelola informasi data diri, foto profil, dan kata sandi akun Anda.</p>
+                    <button
+                        type="button"
+                        id="btn-open-modal"
+                        onclick="openEditModal()"
+                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-slate-800 shrink-0 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+                        </svg>
+                        <span>Edit Akun</span>
+                    </button>
                 </div>
 
-                <form action="{{ route('profil.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
-                    @csrf
-                    @method('PUT')
+                <!-- Daftar Rincian Informasi Akun (Read-Only) -->
+                <div class="mt-4 divide-y divide-slate-200 text-sm">
+                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <span class="font-semibold text-slate-500">Nama Lengkap</span>
+                        <span class="sm:col-span-2 font-semibold text-slate-900">{{ $user->name }}</span>
+                    </div>
 
-                    <!-- Upload Foto Profil -->
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                            Ganti Foto Profil
-                        </label>
-                        <div class="flex items-center gap-4">
-                            <div class="relative">
-                                @if($user->foto)
-                                    <img id="form-avatar-thumb" src="{{ asset($user->foto) }}" alt="Preview" class="w-14 h-14 rounded-lg object-cover border border-slate-200">
-                                @else
-                                    <div id="form-avatar-thumb-fallback" class="w-14 h-14 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 font-bold flex items-center justify-center text-lg">
-                                        {{ strtoupper(substr($user->name, 0, 1)) }}
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="flex-1">
-                                <input type="file" name="foto" id="foto-input" accept="image/*"
-                                    class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-white file:text-slate-700 hover:file:bg-slate-50 cursor-pointer">
-                                <p class="text-[11px] text-slate-500 mt-1">Format: JPG, PNG, WEBP. Maksimal ukuran 2MB.</p>
-                                @error('foto') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
-                            </div>
+                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                        <span class="font-semibold text-slate-500">Alamat Email</span>
+                        <span class="sm:col-span-2 font-semibold text-slate-900 break-all">{{ $user->email }}</span>
+                    </div>
+
+                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                        <span class="font-semibold text-slate-500">Nomor WhatsApp / HP</span>
+                        <span class="sm:col-span-2 font-semibold text-slate-900">{{ $user->no_hp ?? '-' }}</span>
+                    </div>
+
+                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                        <span class="font-semibold text-slate-500">Kata Sandi (Password)</span>
+                        <div class="sm:col-span-2 flex items-center gap-2 text-slate-700">
+                            <span class="font-mono text-base tracking-widest text-slate-700">••••••••••••</span>
+                            <span class="text-xs text-slate-400 font-medium">(Tersimpan aman &amp; terenkripsi)</span>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                                Nama Lengkap <span class="text-red-600">*</span>
-                            </label>
-                            <input type="text" name="name" value="{{ old('name', $user->name) }}" required
-                                   class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
-                            @error('name') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                                Alamat Email <span class="text-red-600">*</span>
-                            </label>
-                            <input type="email" name="email" value="{{ old('email', $user->email) }}" required
-                                   class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
-                            @error('email') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
+                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                        <span class="font-semibold text-slate-500">Foto Profil</span>
+                        <div class="sm:col-span-2 flex items-center gap-3">
+                            @if($user->foto)
+                                <img src="{{ asset($user->foto) }}" alt="{{ $user->name }}" class="w-11 h-11 rounded-full object-cover border border-slate-200">
+                                <span class="text-xs text-slate-500">Foto profil terpasang</span>
+                            @else
+                                <div class="w-10 h-10 rounded-full {{ $themeAvatarBg }} text-white text-sm font-bold flex items-center justify-center">
+                                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                                </div>
+                                <span class="text-xs text-slate-500">Menggunakan inisial nama bawaan</span>
+                            @endif
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                            Nomor WhatsApp / HP
-                        </label>
-                        <input type="text" name="no_hp" value="{{ old('no_hp', $user->no_hp) }}" placeholder="Contoh: 081234567890"
-                               class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
-                        @error('no_hp') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
+                    <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <span class="font-semibold text-slate-500">Hak Akses / Peran</span>
+                        <span class="sm:col-span-2 font-semibold text-slate-900">{{ $roleLabel }}</span>
                     </div>
+                </div>
 
-                    <!-- PEMISAH: GANTI KATA SANDI -->
-                    <div class="pt-4 border-t border-slate-200">
-                        <div class="flex items-center gap-2 mb-3">
-                            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Keamanan & Ubah Password</h3>
-                            <span class="text-[11px] text-slate-500 font-normal">(Kosongkan bila tidak ingin diganti)</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                    Password Baru
-                                </label>
-                                <input type="password" name="password" placeholder="Minimal 6 karakter"
-                                       class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
-                                @error('password') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                    Konfirmasi Password Baru
-                                </label>
-                                <input type="password" name="password_confirmation" placeholder="Ulangi password baru"
-                                       class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition-colors">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tombol Simpan Perubahan -->
-                    <div class="pt-4 border-t border-slate-200 flex items-center justify-end">
-                        <button type="submit"
-                                class="inline-flex items-center gap-2 {{ $themeBtn }} text-white font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer text-xs sm:text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span>Simpan Perubahan</span>
-                        </button>
-                    </div>
-                </form>
-
-            </div>
+                <div class="mt-4 pt-5 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500">
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>Klik tombol <strong>Edit Akun</strong> di atas untuk mengubah nama, email, nomor HP, foto profil, atau kata sandi.</span>
+                </div>
+            </section>
         </div>
 
     </div>
 </div>
 
-<!-- Script Instant Preview Foto Profil -->
+<!-- MODAL POP-UP EDIT AKUN (Langsung Form Edit sesuai logika AlatKu) -->
+<div
+    id="modal-edit"
+    class="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4 {{ $errors->any() ? '' : 'hidden' }}"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+>
+    <div class="bg-white border border-slate-200 rounded-xl shadow-xl max-w-lg w-full overflow-hidden">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+            <h3 id="modal-title" class="text-base font-bold text-slate-900">Edit Akun</h3>
+            <button
+                type="button"
+                onclick="closeEditModal()"
+                class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer"
+                aria-label="Tutup"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Modal Body: Form Edit Profil -->
+        <div class="p-6 max-h-[80vh] overflow-y-auto">
+            @if($errors->any())
+                <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800">
+                    <p class="font-semibold mb-1">Terdapat kesalahan pada isian form:</p>
+                    <ul class="list-disc list-inside space-y-0.5">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('profil.update') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                @csrf
+                @method('PUT')
+
+                <!-- Upload Foto Profil -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Ganti Foto Profil
+                    </label>
+                    <div class="flex items-center gap-4">
+                        <div class="shrink-0">
+                            @if($user->foto)
+                                <img id="form-avatar-thumb" src="{{ asset($user->foto) }}" alt="Preview" class="w-12 h-12 rounded-full object-cover border border-slate-200">
+                            @else
+                                <div id="form-avatar-thumb-fallback" class="w-12 h-12 rounded-full bg-slate-100 border border-slate-200 text-slate-600 font-bold flex items-center justify-center text-base">
+                                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                                </div>
+                            @endif
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <input type="file" name="foto" id="foto-input" accept="image/*"
+                                class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-white file:text-slate-700 hover:file:bg-slate-50 cursor-pointer">
+                            <p class="text-[11px] text-slate-500 mt-1">Format: JPG, PNG, WEBP. Maksimal 2MB.</p>
+                            @error('foto') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Nama Lengkap <span class="text-red-600">*</span>
+                    </label>
+                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required
+                           class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900">
+                    @error('name') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Alamat Email <span class="text-red-600">*</span>
+                    </label>
+                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required
+                           class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900">
+                    @error('email') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Nomor WhatsApp / HP
+                    </label>
+                    <input type="text" name="no_hp" value="{{ old('no_hp', $user->no_hp) }}" placeholder="Contoh: 081234567890"
+                           class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900">
+                    @error('no_hp') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
+                </div>
+
+                <!-- Ubah Password -->
+                <div class="pt-3 border-t border-slate-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Ubah Password</span>
+                        <span class="text-[11px] text-slate-500">Kosongkan bila tidak diganti</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Password Baru</label>
+                            <input type="password" name="password" placeholder="Min. 6 karakter"
+                                   class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900">
+                            @error('password') <span class="text-red-600 text-xs mt-1 block font-medium">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Konfirmasi Password</label>
+                            <input type="password" name="password_confirmation" placeholder="Ulangi password"
+                                   class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Modal -->
+                <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeEditModal()"
+                            class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold px-4 py-2 rounded-lg text-xs sm:text-sm transition-colors cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit"
+                            class="inline-flex items-center gap-1.5 {{ $themeBtn }} text-white font-semibold px-4 py-2 rounded-lg transition-colors cursor-pointer text-xs sm:text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>Simpan Perubahan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <script>
+    function openEditModal() {
+        document.getElementById('modal-edit')?.classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+        document.getElementById('modal-edit')?.classList.add('hidden');
+    }
+
+    document.getElementById('modal-edit')?.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeEditModal();
+        }
+    });
+
     document.getElementById('foto-input')?.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {
@@ -251,13 +352,13 @@
                 if (preview) {
                     preview.src = evt.target.result;
                 } else if (fallback) {
-                    fallback.outerHTML = `<img id="avatar-preview" src="${evt.target.result}" alt="Foto Profil" class="w-24 h-24 rounded-xl object-cover border border-slate-200 mx-auto">`;
+                    fallback.outerHTML = `<img id="avatar-preview" src="${evt.target.result}" alt="Foto Profil" class="w-24 h-24 rounded-full object-cover border-2 border-slate-200 mb-4">`;
                 }
 
                 if (thumb) {
                     thumb.src = evt.target.result;
                 } else if (thumbFallback) {
-                    thumbFallback.outerHTML = `<img id="form-avatar-thumb" src="${evt.target.result}" alt="Preview" class="w-14 h-14 rounded-lg object-cover border border-slate-200">`;
+                    thumbFallback.outerHTML = `<img id="form-avatar-thumb" src="${evt.target.result}" alt="Preview" class="w-12 h-12 rounded-full object-cover border border-slate-200">`;
                 }
             };
             reader.readAsDataURL(file);
